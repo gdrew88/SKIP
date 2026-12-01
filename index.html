@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SKIP" />
+    <meta name="theme-color" content="#9ec9d4" />
+    <meta name="description" content="SKIP — time the bounce and cross the bay." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>SKIP</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="SKIP game canvas"></canvas>
+
+      <section id="title" class="screen">
+        <div class="sky-wash" aria-hidden="true"></div>
+        <div class="brand-block">
+          <p class="wordmark">SKIP</p>
+          <h1 class="tagline">Time the bounce.</h1>
+          <p class="lede">Tap when the stone kisses the water. Chain skips across the bay.</p>
+        </div>
+        <div class="cta-row">
+          <button id="play" type="button" class="cta">Play</button>
+          <p class="best-line">Best <span id="best-title">0</span></p>
+        </div>
+      </section>
+
+      <section id="hud" class="hud hidden" aria-live="polite">
+        <p class="score-label">Skips</p>
+        <p id="score" class="score">0</p>
+      </section>
+
+      <section id="over" class="screen hidden">
+        <div class="over-panel">
+          <p class="over-kicker">Sunk</p>
+          <p class="over-score"><span id="final-score">0</span> skips</p>
+          <p class="over-best">Best <span id="best-over">0</span></p>
+          <button id="retry" type="button" class="cta">Again</button>
+        </div>
+      </section>
+
+      <p id="hint" class="hint hidden">Tap as it hits the water</p>
+    </div>
+    <script src="game.js"></script>
+  </body>
+</html>
